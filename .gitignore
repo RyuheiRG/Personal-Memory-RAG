@@ -1,0 +1,68 @@
+# Datos personales, secretos y estado local
+/data/
+/originals/
+/chroma/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+/secrets/
+config.toml
+config.local.toml
+credentials*.json
+secrets*.toml
+secrets*.json
+
+# Copias de seguridad, volcados y logs
+/backups/
+*.bak
+*.backup
+*.dump
+*.log
+logs/
+
+# Artefactos Python y de pruebas
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+
+# Artefactos futuros de frontend
+node_modules/
+web/dist/
+
+# Entornos locales de editores y sistemas operativos
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporales
+/tmp/
+/temp/
+*.tmp
+*.swp
