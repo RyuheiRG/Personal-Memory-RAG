@@ -7,9 +7,11 @@ acontecimientos y patrones en el tiempo sin sustituir nunca el historial
 original por resúmenes.
 
 - **Repositorio:** `Personal-Memory-RAG`
-- **Paquete Python previsto:** `personal_memory` (`src/personal_memory/`)
-- **Estado:** Fase 1 completada — documentación arquitectónica. No hay todavía
-  código de aplicación, dependencias instaladas, base de datos ni frontend.
+- **Paquete Python:** `personal_memory` (`src/personal_memory/`)
+- **Estado:** Fase 2 completada — esqueleto técnico ejecutable con CLI
+  `doctor`, logging seguro, configuración tipada y runner de migraciones SQL.
+  Sin funcionalidades de dominio, sin esquema funcional, sin frontend y sin
+  dependencias de embeddings, LLM, Chroma, MCP o FastAPI.
 
 ## Principios
 
@@ -37,6 +39,44 @@ original por resúmenes.
 | [docs/decisions/](docs/decisions/README.md) | Índice de los 10 ADRs |
 | [AGENTS.md](AGENTS.md) | Reglas operativas para agentes |
 
+## Instalación y desarrollo
+
+Requisitos: Python 3.12 o superior y [`uv`](https://docs.astral.sh/uv/).
+
+```text
+uv sync --locked
+uv run personal-memory --help
+uv run personal-memory doctor
+```
+
+`doctor` comprueba Python, SQLite, FTS5, JSON1, el directorio de datos y la
+versión de esquema cuando existe. Es una operación de solo lectura: no crea
+directorios ni bases de datos, no migra y no imprime rutas ni valores de
+entorno. La salida usa `OK`, `WARN` y `FAIL`; el código es `0` sin fallos y `1`
+si existe alguno.
+
+La comprobación de esquema no abre la base original con SQLite: copia la base y
+sus auxiliares relevantes a un directorio temporal privado, verifica que la
+copia sea estable y analiza esa copia. No es una instantánea atómica frente a
+escritores arbitrarios; si la copia no puede verificarse, `doctor` informa
+`schema_unverified` en lugar de asumir que el esquema es válido.
+
+La configuración se toma de variables de entorno. Puedes copiar `.env.example`
+a `.env` (ignorado por Git) y cargarlo explícitamente:
+
+```text
+uv run --env-file .env personal-memory doctor
+```
+
+Comprobaciones de calidad:
+
+```text
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src tests
+uv run pytest
+```
+
 ## Arquitectura en breve
 
 Monolito modular en Python con dominio puro, casos de uso, puertos y adaptadores.
@@ -60,7 +100,7 @@ fallback automático. Consulta [docs/security.md](docs/security.md) y
 ## Hoja de ruta
 
 1. Documentación arquitectónica y ADRs (completada).
-2. Esqueleto, configuración, logging, migraciones, `doctor` y arnés de pruebas.
+2. Esqueleto, configuración, logging, migraciones, `doctor` y arnés de pruebas (completada).
 3. Ingesta, originales, SQLite, chunks, FTS5 y búsqueda léxica. **Puerta de validación.**
 4. Embeddings, Chroma por perfil, búsqueda híbrida RRF y reindexado (solo tras la puerta).
 5. Claims, evidencia, extracción con LLM como propuesta y revisión.

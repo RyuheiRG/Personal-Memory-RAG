@@ -7,9 +7,11 @@ saltarse.
 ## Contexto
 
 - Repositorio: **Personal-Memory-RAG**.
-- Paquete Python previsto: `personal_memory` (`src/personal_memory/`).
-- Estado actual: **Fase 1, solo documentación**. No hay código de aplicación,
-  dependencias instaladas, base de datos ni frontend.
+- Paquete Python: `personal_memory` (`src/personal_memory/`).
+- Estado actual: **Fase 2 completada**. Existe el esqueleto técnico ejecutable
+  (`doctor`, configuración, logging seguro, runner de migraciones y pruebas),
+  sin código de dominio, esquema funcional, base de datos inicializada ni
+  frontend.
 - Arquitectura: `docs/architecture.md`.
 - Modelo y esquema: `docs/data-model.md`.
 - Seguridad: `docs/security.md`.
@@ -60,5 +62,11 @@ saltarse.
   criterios de aceptación estén cubiertos por pruebas ejecutadas.
 - Las operaciones destructivas exigen confirmación explícita y dejan registro
   en auditoría sin contenido personal. Retraer una claim no equivale a purgarla.
-- No hay comandos de aplicación en la Fase 1. Los comandos reales se
-  documentarán cuando se implementen en la Fase 2; no inventes ni asumas otros.
+- Comandos reales disponibles en la Fase 2: `uv sync --locked`,
+  `uv run personal-memory --help`, `uv run personal-memory doctor`,
+  `uv run ruff check .`, `uv run ruff format --check .`,
+  `uv run mypy src tests` y `uv run pytest`. No inventes ni asumas otros
+  comandos hasta que se implementen en fases posteriores.
+- El directorio de migraciones empaquetado está vacío de SQL funcional en la
+  Fase 2; las pruebas usan migraciones temporales. `doctor` nunca migra ni crea
+  archivos.

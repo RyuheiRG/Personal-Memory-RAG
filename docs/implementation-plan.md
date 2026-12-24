@@ -78,7 +78,7 @@ ADR, y riesgos residuales explícitos.
 - No se crea código, base de datos, dependencias ni frontend; solo los archivos
   enumerados.
 
-### Fase 2 — Esqueleto y base técnica
+### Fase 2 — Esqueleto y base técnica (completada)
 
 **Entregables:** `pyproject.toml` y lockfile; paquete `src/personal_memory`
 con capas vacías y `bootstrap.py`; configuración tipada con
@@ -94,8 +94,17 @@ probar redacción de logs y conexiones de solo lectura.
 
 - `doctor` verifica Python, SQLite, FTS5 y JSON1, permisos del directorio de
   datos y versión de esquema cuando exista, sin mostrar secretos ni contenido.
-- El runner aplica migraciones de prueba en transacción exclusiva y registra
-  versión; una conexión de solo lectura rechaza esquemas incompatibles y nunca
+  Si el directorio no existe, advierte y comprueba el ancestro existente sin
+  crear archivos ni directorios.
+- Los logs usan lista blanca; un campo desconocido provoca un error controlado
+  sin incluir su nombre ni su valor y no se descarta silenciosamente.
+- El runner prevalida todos los archivos SQL y aplica las pendientes en una
+  única transacción atómica que incluye `schema_migrations`, el esquema y los
+  registros de versión, nombre, checksum y fecha. Si una migración falla, se
+  revierte todo lo realizado en esa ejecución y se conserva el estado previo.
+  Las pruebas cubren migraciones vacías, SQL malformado, inconsistencias entre
+  archivos y registros aplicados y fallo de una migración posterior a otra
+  exitosa. Una conexión de solo lectura rechaza esquemas incompatibles y nunca
   migra.
 - Los tests de arquitectura fallan si `domain` o `application` importan capas
   prohibidas.
